@@ -31,6 +31,29 @@ function formatPhone(d: string) {
   return m ? `+${m[1]} (${m[2]}) ${m[3]}-${m[4]}` : `+${d}`;
 }
 
+const SITE = "https://basehub.nerifilho.com.br/";
+const AUTOR = { "@type": "Person", "@id": "https://nerifilho.com.br/#neri", name: "Neri Filho", url: "https://nerifilho.com.br/" };
+/* Dados estruturados: tudo aqui também está escrito na página. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    AUTOR,
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE}#app`,
+      name: "BaseHub",
+      url: SITE,
+      description:
+        "Painel para gerenciar várias contas e organizações do Supabase: keep-alive dos bancos grátis, SQL e tabelas. Versão hospedada ou no seu servidor.",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      sameAs: [REPO],
+      creator: { "@id": AUTOR["@id"] },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: { absolute: "BaseHub · Todos os seus bancos Supabase em um só painel" },
   description:
@@ -217,6 +240,7 @@ export default async function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       <header className="sticky top-0 z-30 border-b border-zinc-200/70 bg-white/80 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
           <Link href="/" aria-label="BaseHub, início">
@@ -539,6 +563,10 @@ export default async function LandingPage() {
               © {new Date().getFullYear()}
               {contact.company ? ` ${contact.company}` : ""}
               {contact.cnpj ? ` · CNPJ ${contact.cnpj}` : ""}
+              {" · feito por "}
+              <a href="https://nerifilho.com.br/" target="_blank" rel="author noopener noreferrer" aria-label="Neri Filho (abre em nova aba)" className="hover:text-zinc-900 dark:hover:text-white">
+                Neri Filho
+              </a>
             </span>
           </div>
           <p className="max-w-md text-xs">
